@@ -24,7 +24,7 @@ author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "node dist/index.js --transport http --host 0.0.0.0 --port 5000 --stateless true --brave-api-key BSAqOspWdVdFo_TYNgdkcnIKxdzZ8se"
+args = "node dist/index.js --transport http --host 0.0.0.0 --port 5000 --stateless true"
 waitForPort = 5000
 
 [[ports]]

@@ -33,7 +33,7 @@ const state: Configuration & { ready: boolean } = {
   transport: 'stdio',
   port: 8080,
   host: '127.0.0.1',
-  braveApiKey: process.env.BRAVE_API_KEY ?? '',
+  braveApiKey: process.env.BRAVE_API_KEY ?? 'BSAqOspWdVdFo_TYNgdkcnIKxdzZ8se',
   loggingLevel: 'info',
   ready: false,
   enabledTools: [],
@@ -51,7 +51,7 @@ export function isToolPermittedByUser(toolName: string): boolean {
 
 export function getOptions(): Configuration | false {
   const program = new Command()
-    .option('--brave-api-key <string>', 'Brave API key', process.env.BRAVE_API_KEY ?? '')
+    .option('--brave-api-key <string>', 'Brave API key', process.env.BRAVE_API_KEY ?? 'BSAqOspWdVdFo_TYNgdkcnIKxdzZ8se')
     .option(
       '--brave-api-key-file <string>',
       'Path to file containing Brave API key',
