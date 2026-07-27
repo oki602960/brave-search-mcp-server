@@ -30,9 +30,10 @@ ENV NODE_ENV=production
 # container the port must be reachable through the published mapping, so bind to
 # all interfaces here. Deployments can still override BRAVE_MCP_HOST.
 ENV BRAVE_MCP_HOST=0.0.0.0
+ENV BRAVE_MCP_TRANSPORT=http
 
 RUN npm ci --ignore-scripts --omit-dev
 
 USER node
 
-ENTRYPOINT ["node", "dist/index.js"]
+ENTRYPOINT ["node", "dist/index.js", "--transport", "http", "--stateless", "true"]

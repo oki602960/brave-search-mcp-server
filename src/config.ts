@@ -76,12 +76,12 @@ export function getOptions(): Configuration | false {
     .option(
       '--port <number>',
       'desired port for HTTP transport',
-      process.env.BRAVE_MCP_PORT ?? '8080'
+      process.env.BRAVE_MCP_PORT ?? process.env.PORT ?? '8080'
     )
     .option(
       '--host <string>',
       'desired host for HTTP transport',
-      process.env.BRAVE_MCP_HOST ?? '127.0.0.1'
+      process.env.BRAVE_MCP_HOST ?? (process.env.PORT ? '0.0.0.0' : '127.0.0.1')
     )
     .option(
       '--allowed-origins <origins...>',
